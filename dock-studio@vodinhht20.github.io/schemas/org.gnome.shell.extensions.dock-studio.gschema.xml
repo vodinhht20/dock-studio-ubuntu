@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <enum id="org.gnome.shell.extensions.dock-studio.theme">
+    <value nick="muc" value="0"/>
+    <value nick="caurong" value="1"/>
+    <value nick="hanoi" value="2"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.dock-studio.hide-mode">
+    <value nick="always" value="0"/>
+    <value nick="dodge" value="1"/>
+    <value nick="auto" value="2"/>
+  </enum>
+  <schema id="org.gnome.shell.extensions.dock-studio" path="/org/gnome/shell/extensions/dock-studio/">
+    <key name="theme" enum="org.gnome.shell.extensions.dock-studio.theme"><default>'caurong'</default></key>
+    <key name="hide-mode" enum="org.gnome.shell.extensions.dock-studio.hide-mode"><default>'dodge'</default></key>
+    <key name="icon-size" type="i"><range min="28" max="64"/><default>44</default></key>
+    <key name="magnify" type="b"><default>true</default></key>
+    <key name="magnify-scale" type="d"><range min="1.0" max="1.6"/><default>1.35</default></key>
+    <key name="animate" type="b"><default>true</default></key>
+    <key name="all-monitors" type="b"><default>true</default></key>
+    <key name="show-running" type="b"><default>true</default></key>
+    <key name="show-trash" type="b"><default>true</default></key>
+    <key name="replace-ubuntu-dock" type="b"><default>true</default></key>
+    <key name="widgets" type="as"><default>['clock', 'music', 'weather', 'system', 'focus']</default></key>
+    <key name="city-name" type="s"><default>'Hà Nội'</default></key>
+    <key name="city-lat" type="d"><range min="-90" max="90"/><default>21.028</default></key>
+    <key name="city-lon" type="d"><range min="-180" max="180"/><default>105.834</default></key>
+    <key name="focus-minutes" type="i"><range min="1" max="180"/><default>25</default></key>
+    <key name="pets" type="s"><default>'[{"id":"muop","kind":"tabby","name":"Mướp"}]'</default></key>
+    <key name="pet-state" type="s"><default>'{}'</default></key>
+    <key name="pets-hidden" type="b"><default>false</default></key>
+    <key name="pet-size" type="d"><range min="0.7" max="1.4"/><default>1.0</default></key>
+  </schema>
+</schemalist>

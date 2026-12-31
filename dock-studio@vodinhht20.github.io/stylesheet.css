@@ -1,0 +1,15 @@
+.ds-item { padding: 0; margin: 0; border: none; background: none; }
+.ds-dot { background-color: rgba(255,255,255,0.85); border-radius: 2px; }
+.ds-line { background-color: rgba(255,255,255,0.18); }
+.ds-glyph { color: rgba(255,255,255,0.9); }
+.ds-tip {
+  background-color: rgba(20,20,24,0.94); color: #ffffff; border-radius: 8px;
+  padding: 3px 10px; font-size: 10pt;
+}
+.ds-tile:hover { box-shadow: inset 0 0 0 100px rgba(255,255,255,0.08); }
+.ds-panel-box { spacing: 2px; min-width: 260px; padding: 8px 16px; }
+.ds-chip { padding: 4px 12px; border-radius: 99px; background-color: rgba(128,128,128,0.22); }
+.ds-chip:hover, .ds-chip:focus { background-color: rgba(128,128,128,0.38); }
+.ds-chip-on { background-color: #d9480f; color: #ffffff; }
+.ds-icon-button { padding: 4px; border-radius: 99px; }
+.ds-icon-button:hover, .ds-icon-button:focus { background-color: rgba(128,128,128,0.3); }
