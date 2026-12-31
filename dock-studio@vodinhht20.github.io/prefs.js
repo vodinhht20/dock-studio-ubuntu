@@ -63,7 +63,7 @@ export default class DockStudioPrefs extends ExtensionPreferences {
     _dock(s) {
         return this._page('Dock', 'user-desktop-symbolic',
             this._group('Giao diện', [
-                this._combo(s, 'theme', 'Cảnh', 'Cảnh động chỉ chạy ở màn hình chính', [['caurong', 'Cầu Rồng, Đà Nẵng'], ['hanoi', 'Hồ Gươm, Hà Nội'], ['muc', 'Mực, tĩnh và nhẹ nhất']]),
+                this._combo(s, 'theme', 'Cảnh', 'Cảnh động chỉ chạy ở màn hình chính', [['caurong', 'Cầu Rồng, Đà Nẵng'], ['hanoi', 'Hồ Gươm, Hà Nội'], ['tet', 'Tết, đào nở và bao lì xì'], ['tau', 'Tàu Thống Nhất, dài theo số app đang mở'], ['muc', 'Mực, tĩnh và nhẹ nhất']]),
                 this._switch(s, 'animate', 'Cảnh và thú chuyển động', 'Tắt để tiết kiệm pin'),
                 this._spin(s, 'icon-size', 'Cỡ biểu tượng', 'Tự thu nhỏ khi dock dài hơn màn hình', 28, 64, 2),
                 this._switch(s, 'magnify', 'Phóng to khi rê chuột'),

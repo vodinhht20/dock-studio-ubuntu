@@ -5,6 +5,7 @@ import St from 'gi://St';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 import {Scope} from '../safety.js';
+import {canvas, quad, rect} from '../scene/ink.js';
 
 export const text = (style, str = '', props = {}) => {
     const l = new St.Label({style, text: str, y_align: Clutter.ActorAlign.CENTER, ...props});
@@ -54,10 +55,16 @@ export class Tile {
         this.look = look;
         this.width = Math.round(units * k);
         this.actor = new St.Widget({width: this.width, height: dock.barH});
-        const m = Math.round(3 * k), h = Math.round(54 * k);
+        const m = Math.round(3 * k), h = Math.round(54 * k), r = Math.round(13 * k), w = this.width - m * 2, y = Math.round((dock.barH - h) / 2);
+        const edge = `border-radius:${r}px;border:1px solid`, plate = `background-color:${look.tile};${edge} ${look.line};`;
+        if (look.flap) {
+            const back = new St.Widget({x: m, y, width: w, height: h, style: plate});
+            back.add_child(canvas(w, h, i => i.clip(rect(0, 0, w, h, r), () => i.s([['M', 0, 1], quad([0, 1], [w / 2, 17 * k], [w, 1])], look.flap, 1, 0.45))));
+            this.actor.add_child(back);
+        }
         this.face = new St.Button({
-            x: m, y: Math.round((dock.barH - h) / 2), width: this.width - m * 2, height: h, track_hover: true,
-            style: `background-color:${look.tile};border:1px solid ${look.line};border-radius:${Math.round(13 * k)}px;padding:0 ${Math.round(9 * k)}px;`,
+            x: m, y, width: w, height: h, track_hover: true,
+            style: `${look.flap ? `${edge} transparent;` : plate}padding:0 ${Math.round(9 * k)}px;`,
             style_class: 'ds-tile', accessible_name: title,
         });
         this.actor.add_child(this.face);

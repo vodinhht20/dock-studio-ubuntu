@@ -4,6 +4,8 @@
     <value nick="muc" value="0"/>
     <value nick="caurong" value="1"/>
     <value nick="hanoi" value="2"/>
+    <value nick="tet" value="3"/>
+    <value nick="tau" value="4"/>
   </enum>
   <enum id="org.gnome.shell.extensions.dock-studio.hide-mode">
     <value nick="always" value="0"/>

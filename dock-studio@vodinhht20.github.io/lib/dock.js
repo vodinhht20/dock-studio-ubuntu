@@ -248,7 +248,10 @@ export class Dock {
             const {Scene, look} = this.ctx.sceneFor(this);
             this.look = look;
             this.bar.style_class = `ds-bar ds-${this.ctx.theme}`;
-            this.scene = new Scene(this.sceneLayer, {w: this.barW, h: this.barH, top: this.head, k: this.k, assets: `${this.ctx.extension.path}/assets`});
+            this.scene = new Scene(this.sceneLayer, {
+                w: this.barW, h: this.barH, top: this.head, k: this.k, assets: `${this.ctx.extension.path}/assets`,
+                cars: () => Shell.AppSystem.get_default().get_running().length,
+            });
             this.scene.tick(60, 0);
         };
         try {

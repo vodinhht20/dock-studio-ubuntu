@@ -8,6 +8,10 @@ Thay dock của Ubuntu bằng một dock có phong cảnh động, tiện ích v
 
 ![Giao diện Hồ Gươm](docs/ho-guom.png)
 
+![Giao diện Tết](docs/tet.png)
+
+![Giao diện Tàu Thống Nhất](docs/tau-thong-nhat.png)
+
 Chạy trên Ubuntu 24.04 với GNOME Shell 46, dưới dạng extension.
 
 ## Cài
@@ -28,7 +32,7 @@ gnome-extensions prefs dock-studio@vodinhht20.github.io
 
 - **Dock:** dùng chung danh sách app ghim với GNOME, hiện app đang chạy, kéo để đổi chỗ, phóng to khi rê chuột, thùng rác, nút mọi ứng dụng. Bấm giữa hoặc Ctrl + bấm để mở cửa sổ mới.
 - **Ẩn hiện:** né cửa sổ, luôn hiện, tự ẩn.
-- **Giao diện:** Cầu Rồng, Hồ Gươm, Mực.
+- **Giao diện:** Cầu Rồng, Hồ Gươm, Tết, Tàu Thống Nhất, Mực. Mở càng nhiều app, tàu càng dài, từ hai tới tám toa.
 - **Tiện ích:** đồng hồ kèm âm lịch, nhạc, thời tiết, tình trạng máy, hẹn giờ tập trung.
 - **Thú nuôi:** tám loài, nuôi tối đa ba con. Bấm để vuốt ve, chuột phải để cho ăn và cho ngủ.
 
@@ -64,7 +68,7 @@ Tham số lần lượt là thư mục kết quả, các kịch bản, rồi kí
 | --- | --- |
 | `lib/safety.js` | Gom timer và tín hiệu, tự tắt phần bị lỗi, trả Ubuntu Dock |
 | `lib/dock.js`, `lib/items.js` | Khung dock, ẩn hiện, biểu tượng, kéo thả |
-| `lib/scene/` | Bộ vẽ Cairo và ba cảnh |
+| `lib/scene/` | Bộ vẽ Cairo và các cảnh |
 | `lib/pets/`, `lib/widgets/` | Thú nuôi, tiện ích |
 
 GNOME phải duyệt mọi actor ở mỗi lượt vẽ, nên phần tĩnh gộp vào một tấm ảnh, vật nhiều khung hình dùng `Strip` để trượt một dải ảnh có sẵn. Tránh `show`/`hide` hay thêm actor trong lúc cảnh đang chạy.

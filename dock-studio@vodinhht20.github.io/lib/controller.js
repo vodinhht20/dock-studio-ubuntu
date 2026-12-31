@@ -11,6 +11,8 @@ import {monotonic} from './scene/ink.js';
 import * as CauRong from './scene/caurong.js';
 import * as HaNoi from './scene/hanoi.js';
 import * as Muc from './scene/muc.js';
+import * as Tau from './scene/tau.js';
+import * as Tet from './scene/tet.js';
 import {ClockSource, ClockTile} from './widgets/clock.js';
 import {FocusSource, FocusTile} from './widgets/focus.js';
 import {MusicSource, MusicTile} from './widgets/music.js';
@@ -20,7 +22,10 @@ import {WeatherSource, WeatherTile} from './widgets/weather.js';
 // Cảnh trôi chậm chỉ cần 15 hình mỗi giây; lửa, nước và lúc thú chạy nhảy cần 20.
 const CALM_MS = 66;
 const BUSY_MS = 50;
-const SCENES = {muc: [Muc.Muc, Muc.look], caurong: [CauRong.CauRong, CauRong.look], hanoi: [HaNoi.HaNoi, HaNoi.look]};
+const SCENES = {
+    muc: [Muc.Muc, Muc.look], caurong: [CauRong.CauRong, CauRong.look], hanoi: [HaNoi.HaNoi, HaNoi.look],
+    tet: [Tet.Tet, Tet.look], tau: [Tau.Tau, Tau.look],
+};
 
 const WIDGETS = {
     clock: {units: 128, Source: ClockSource, Tile: ClockTile},

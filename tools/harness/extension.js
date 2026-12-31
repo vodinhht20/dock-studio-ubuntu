@@ -9,6 +9,7 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 const UUID = 'dock-studio@vodinhht20.github.io';
+const THEMES = ['caurong', 'hanoi', 'tet', 'tau'];
 const sleep = ms => new Promise(r => GLib.timeout_add(GLib.PRIORITY_DEFAULT, ms, () => {
     r();
     return GLib.SOURCE_REMOVE;
@@ -252,6 +253,7 @@ export default class Harness extends Extension {
         c.scope.cancel(c._timer);
         c._timer = 1;
         this.dock.scene.luck = luck;
+        this.dock.scene._n = -1;
         this.dock.scene.tick(t, 0);
         await sleep(250);
     }
@@ -266,9 +268,17 @@ export default class Harness extends Extension {
             if (b && b.f > 2 && b.f < 4)
                 b.fire ? fire ||= t : water ||= t;
         }
-        for (const [n, t] of c ? [['fire', fire], ['water', water], ['led', 31.4 + 125.6]] : [['a', 65], ['b', 140]]) {
+        for (const [n, t] of c ? [['fire', fire], ['water', water], ['led', 31.4 + 125.6]] : theme === 'tau' ? [['a', 51], ['b', 56], ['c', 80]] : [['a', 65], ['b', 140]]) {
             await this.freeze(t);
             await this.shot(`${theme}-${n}`);
+        }
+        for (const [apps, cars] of theme === 'tau' ? [[0, 2], [30, 8]] : []) {
+            const {scene} = this.dock;
+            scene.cars = () => apps;
+            await this.freeze(80);
+            await this.freeze(57);
+            await this.shot(`tau-${cars}-toa`);
+            this.ok(scene._m === cars, `${apps} app đang mở thì tàu có ${cars} toa`);
         }
     }
 
@@ -295,16 +305,22 @@ export default class Harness extends Extension {
             out[what].js = c._cost * 1000;
         };
         await sleep(6000);
-        for (const what of m ? ['calm', 'fire', 'water'] : ['calm']) {
+        const tau = c.theme === 'tau';
+        if (tau)
+            this.dock.scene.cars = () => 8;
+        for (const what of m ? ['calm', 'fire', 'water'] : tau ? ['calm', 'train'] : ['calm']) {
             if (m)
                 this.dock.scene.luck = luck(what);
+            if (tau)
+                c._t = what === 'train' ? 50 : 70;
             this.say(`     ${what} bắt đầu, luck ${this.dock.scene.luck}`);
             await note(what);
         }
         for (const mode of ['still', 'hidden']) {
             s.set_boolean('animate', false);
             s.set_string('hide-mode', mode === 'hidden' ? 'auto' : 'always');
-            await sleep(1500);
+            // GNOME còn vài nhịp bận riêng trong nửa phút đầu, đợi qua rồi mới đo lúc ẩn.
+            await sleep(mode === 'hidden' ? 10000 : 1500);
             await note(mode);
         }
         this.ds.stateObj.disable();
@@ -314,7 +330,7 @@ export default class Harness extends Extension {
         const base = out.ubuntu.cpu;
         for (const [k, v] of Object.entries(out))
             this.say(`     ${k.padEnd(7)} CPU ${v.cpu.toFixed(1)}% · ${v.fps.toFixed(0)} khung/s${v.js ? ` · JS ${v.js.toFixed(2)} ms/nhịp` : ''}`);
-        const live = m ? out.calm.cpu * 0.65 + (out.fire.cpu + out.water.cpu) / 2 * 0.35 : out.calm.cpu;
+        const live = m ? out.calm.cpu * 0.65 + (out.fire.cpu + out.water.cpu) / 2 * 0.35 : tau ? (out.calm.cpu * 26 + out.train.cpu * 20) / 46 : out.calm.cpu;
         this.ok(live - base < 10, `dock hiện thêm ${(live - base).toFixed(1)}% trung bình (mức cho phép 10%)`);
         this.ok(out.hidden.cpu - base < 1, `dock ẩn thêm ${(out.hidden.cpu - base).toFixed(1)}% (mức cho phép 1%)`);
     }
@@ -732,8 +748,8 @@ export default class Harness extends Extension {
                 await sleep(200);
                 st.enable();
             }
-            if (n % 14 === 13)
-                s.set_string('theme', s.get_string('theme') === 'caurong' ? 'hanoi' : 'caurong');
+            if (n % 4 === 3)
+                s.set_string('theme', THEMES[(THEMES.indexOf(s.get_string('theme')) + 1) % THEMES.length]);
             await sleep(6000);
             if (n % 14 === 0) {
                 System.gc();
